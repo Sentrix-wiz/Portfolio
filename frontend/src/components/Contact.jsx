@@ -1,12 +1,12 @@
 import React from 'react';
 import { Button } from './ui/button';
 import { Card } from './ui/card';
-import { personalInfo } from '../data/mock';
-import { Mail, Github, Linkedin, Download, ArrowRight } from 'lucide-react';
+import { contact } from '../data/mock';
+import { Mail, Github, Linkedin, Send } from 'lucide-react';
 
 const Contact = () => {
   const handleEmailClick = () => {
-    window.location.href = `mailto:${personalInfo.email}`;
+    window.location.href = `mailto:${contact.email}`;
   };
 
   return (
@@ -14,9 +14,10 @@ const Contact = () => {
       <div className="max-w-4xl mx-auto">
         {/* Section Header */}
         <div className="mb-20 text-center">
-          <h2 className="text-5xl md:text-6xl font-bold mb-6 text-[#222222]">Get In Touch</h2>
-          <p className="text-xl text-[#7B7B7B] max-w-2xl mx-auto">
-            Interested in discussing robotics research, collaboration opportunities, or PhD programs? Let's connect.
+          <h2 className="text-6xl font-bold mb-6 text-[#222222] tracking-tight">Get In Touch</h2>
+          <div className="w-16 h-1 bg-[#222222] mx-auto mb-8" />
+          <p className="text-xl text-[#7B7B7B] leading-relaxed">
+            {contact.closingLine}
           </p>
         </div>
 
@@ -24,76 +25,62 @@ const Contact = () => {
         <Card className="bg-[#F8F8F8] border-none p-12 md:p-16">
           {/* Email Section */}
           <div className="text-center mb-12">
-            <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-[#222222] mb-6">
-              <Mail className="h-10 w-10 text-white" />
+            <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-[#222222] mb-6">
+              <Mail className="h-8 w-8 text-white" />
             </div>
-            <h3 className="text-3xl font-bold mb-3 text-[#222222]">Email Me</h3>
-            <p className="text-[#7B7B7B] mb-8 text-lg">
-              Send a message directly to my inbox
+            <h3 className="text-2xl font-bold mb-2 text-[#222222]">Email</h3>
+            <p className="text-[#7B7B7B] mb-8">
+              Preferred method for research collaboration inquiries
             </p>
             <Button 
               size="lg"
-              className="bg-[#222222] hover:bg-[#7B7B7B] text-white font-medium transition-all px-10 py-7 text-lg rounded-xl shadow-lg"
+              className="bg-[#222222] hover:bg-[#7B7B7B] text-white font-medium transition-all px-10 py-6 group"
               onClick={handleEmailClick}
             >
-              <Mail className="mr-3 h-6 w-6" />
-              {personalInfo.email}
+              <Mail className="mr-3 h-5 w-5" />
+              {contact.email}
+              <Send className="ml-3 h-4 w-4 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
             </Button>
           </div>
 
           {/* Divider */}
           <div className="relative my-12">
             <div className="absolute inset-0 flex items-center">
-              <div className="w-full border-t border-gray-300"></div>
+              <div className="w-full border-t border-[#222222]/20"></div>
             </div>
-            <div className="relative flex justify-center text-sm">
-              <span className="px-6 bg-[#F8F8F8] text-[#7B7B7B] text-lg">Or connect via</span>
+            <div className="relative flex justify-center">
+              <span className="px-6 bg-[#F8F8F8] text-[#7B7B7B] text-sm">Or connect via</span>
             </div>
           </div>
 
           {/* Social Links */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-12">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Button 
               variant="outline"
-              className="border-2 border-[#222222] text-[#222222] hover:bg-[#222222] hover:text-white justify-start h-auto py-6 px-6 transition-all rounded-xl"
-              onClick={() => window.open(personalInfo.github, '_blank')}
+              className="border-[#222222] text-[#222222] hover:bg-[#222222] hover:text-white justify-start h-auto py-6 px-6 transition-all"
+              onClick={() => window.open(contact.github, '_blank')}
             >
-              <div className="w-12 h-12 rounded-lg bg-[#222222] flex items-center justify-center mr-4">
-                <Github className="h-6 w-6 text-white" />
+              <div className="w-10 h-10 rounded-lg bg-[#222222] flex items-center justify-center mr-4">
+                <Github className="h-5 w-5 text-white" />
               </div>
               <div className="text-left">
-                <div className="font-bold text-lg">GitHub</div>
-                <div className="text-sm text-[#7B7B7B]">View repositories</div>
+                <div className="font-bold">GitHub</div>
+                <div className="text-xs text-[#7B7B7B]">Code repositories</div>
               </div>
-              <ArrowRight className="ml-auto h-5 w-5" />
             </Button>
             
             <Button 
               variant="outline"
-              className="border-2 border-[#222222] text-[#222222] hover:bg-[#222222] hover:text-white justify-start h-auto py-6 px-6 transition-all rounded-xl"
-              onClick={() => window.open(personalInfo.linkedin, '_blank')}
+              className="border-[#222222] text-[#222222] hover:bg-[#222222] hover:text-white justify-start h-auto py-6 px-6 transition-all"
+              onClick={() => window.open(contact.linkedin, '_blank')}
             >
-              <div className="w-12 h-12 rounded-lg bg-[#222222] flex items-center justify-center mr-4">
-                <Linkedin className="h-6 w-6 text-white" />
+              <div className="w-10 h-10 rounded-lg bg-[#222222] flex items-center justify-center mr-4">
+                <Linkedin className="h-5 w-5 text-white" />
               </div>
               <div className="text-left">
-                <div className="font-bold text-lg">LinkedIn</div>
-                <div className="text-sm text-[#7B7B7B]">Professional profile</div>
+                <div className="font-bold">LinkedIn</div>
+                <div className="text-xs text-[#7B7B7B]">Professional profile</div>
               </div>
-              <ArrowRight className="ml-auto h-5 w-5" />
-            </Button>
-          </div>
-
-          {/* Resume Download */}
-          <div className="text-center pt-8 border-t-2 border-gray-300">
-            <Button 
-              size="lg"
-              variant="outline"
-              className="border-2 border-[#222222] text-[#222222] hover:bg-[#222222] hover:text-white transition-all px-10 py-7 text-lg rounded-xl"
-              onClick={() => window.open(personalInfo.resumeUrl, '_blank')}
-            >
-              <Download className="mr-3 h-6 w-6" />
-              Download Resume / CV
             </Button>
           </div>
         </Card>

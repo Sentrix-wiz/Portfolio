@@ -4,6 +4,7 @@ import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
 import Projects from "@/components/Projects";
+import SentrixSection from "@/components/SentrixSection";
 import Skills from "@/components/Skills";
 import Research from "@/components/Research";
 import Experience from "@/components/Experience";
@@ -18,6 +19,7 @@ function App() {
         <Hero />
         <About />
         <Projects />
+        <SentrixSection />
         <Skills />
         <Research />
         <Experience />
